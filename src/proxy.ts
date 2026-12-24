@@ -1,43 +1,22 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { locales, defaultLocale } from "./i18n/config";
+import { isValidLocale, matchLocale } from "./i18n/config";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (isValidLocale(pathname.split("/")[1])) return;
 
-  // Check if the pathname already has a locale
-  const pathnameHasLocale = locales.some(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
-  );
+  const locale = matchLocale(request.headers.get("accept-language"));
+  const url = request.nextUrl.clone();
+  url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
 
-  if (pathnameHasLocale) return;
-
-  // Skip static files and API routes
-  if (
-    pathname.startsWith("/_next") ||
-    pathname.startsWith("/api") ||
-    pathname.includes("/favicon.ico") ||
-    pathname.includes(".")
-  ) {
-    return;
-  }
-
-  // Detect locale from Accept-Language header
-  const acceptLanguage = request.headers.get("accept-language") || "";
-  let detectedLocale = defaultLocale;
-
-  for (const locale of locales) {
-    if (acceptLanguage.toLowerCase().includes(locale)) {
-      detectedLocale = locale;
-      break;
-    }
-  }
-
-  // Redirect to the detected locale
-  request.nextUrl.pathname = `/${detectedLocale}${pathname}`;
-  return NextResponse.redirect(request.nextUrl);
+  const response = NextResponse.redirect(url);
+  // Die Weiterleitung hängt von der Browsersprache ab und darf nicht geteilt gecacht werden.
+  response.headers.set("Vary", "Accept-Language");
+  return response;
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|.*\\..*).*)"],
+  // Alles ausser Next-Interna, API, Vercel-Interna und Dateien mit Endung.
+  matcher: ["/((?!_next|_vercel|api|.*\\..*).*)"],
 };

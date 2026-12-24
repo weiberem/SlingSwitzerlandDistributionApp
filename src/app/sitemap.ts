@@ -1,23 +1,18 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/config/site";
 import { locales } from "@/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://slingaircraftswitzerland.ch";
-
-  const localePages = locales.map((lang) => ({
-    url: `${baseUrl}/${lang}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 1,
-  }));
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    ...localePages,
-  ];
+  return ["", "/impressum", "/datenschutz"].flatMap((path) =>
+    locales.map((lang) => ({
+      url: `${SITE_URL}/${lang}${path}`,
+      changeFrequency: path ? ("yearly" as const) : ("monthly" as const),
+      priority: path ? 0.2 : 1,
+      alternates: {
+        languages: Object.fromEntries(
+          locales.map((l) => [`${l}-CH`, `${SITE_URL}/${l}${path}`]),
+        ),
+      },
+    })),
+  );
 }

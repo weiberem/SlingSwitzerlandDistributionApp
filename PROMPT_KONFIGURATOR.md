@@ -12,7 +12,7 @@ Erstelle einen interaktiven Sling Aircraft Kit-Konfigurator als Standalone-Webap
 ## Design
 - Farbschema: SCHWARZ / ROT / WEISS – passend zur Hauptwebsite
 - Dunkel, elegant, professionell
-- Logo: public/logos/SlingSwitzerlandLogo.jpg – AUSSCHLIESSLICH dieses Logo
+- Logo: public/logos/sling-aircraft-switzerland.svg – AUSSCHLIESSLICH dieses Logo
 - Logo gross genug mit schwarzem Verlauf-Hintergrund (sanft auslaufend)
 - Muss in einem iframe gut aussehen UND standalone als Fullscreen
 
@@ -282,7 +282,7 @@ Preis `null` = P.O.A. (Preis auf Anfrage)
 ## Asset-Ordner
 ```
 public/
-  logos/SlingSwitzerlandLogo.jpg
+  logos/sling-aircraft-switzerland.svg
 ```
 
 Das Logo muss noch in das Repo hochgeladen werden – erstelle den Ordner mit .gitkeep.

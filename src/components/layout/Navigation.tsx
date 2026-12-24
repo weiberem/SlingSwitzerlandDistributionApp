@@ -1,231 +1,246 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { Menu, X, ChevronDown, Globe } from "lucide-react";
-import { aircraft } from "@/data/aircraft";
+import { usePathname } from "next/navigation";
+import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import { clsx } from "clsx";
-import type { Locale } from "@/i18n/config";
+import Button from "@/components/ui/Button";
+import { LINKS, SITE_NAME } from "@/config/site";
+import { localeNames, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-const localeLabels: Record<Locale, string> = {
-  de: "DE",
-  fr: "FR",
-  it: "IT",
-};
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+}
 
 export default function Navigation({
   lang,
-  dict,
+  nav,
+  ui,
 }: {
   lang: Locale;
-  dict: Dictionary;
+  nav: Dictionary["nav"];
+  ui: Dictionary["ui"];
 }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [showLangMenu, setShowLangMenu] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const langButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const isScrolled = useSyncExternalStore(
+    subscribeToScroll,
+    () => window.scrollY > 20,
+    () => false,
+  );
 
-  const navLinks: Array<{
-    href: string;
-    label: string;
-    external?: boolean;
-  }> = [
-    { href: `/${lang}#hero`, label: dict.nav.home },
-    { href: `/${lang}#flugzeuge`, label: dict.nav.aircraft },
-    { href: `/${lang}#ueber-uns`, label: dict.nav.about },
-    { href: `/${lang}#service`, label: dict.nav.service },
-    {
-      href: "https://slingaircraftconfig.app",
-      label: dict.nav.configurator,
-      external: true,
-    },
-    { href: `/${lang}#kontakt`, label: dict.nav.contact },
+  const pathWithoutLocale = pathname.replace(/^\/[^/]+/, "");
+  const links = [
+    { href: `/${lang}#flugzeuge`, label: nav.aircraft },
+    { href: `/${lang}#ueber-uns`, label: nav.about },
+    { href: `/${lang}#service`, label: nav.service },
+    { href: `/${lang}#kontakt`, label: nav.contact },
   ];
 
+  const closeAll = () => {
+    setMenuOpen(false);
+    setLangOpen(false);
+  };
+
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    if (!menuOpen && !langOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      (menuOpen ? menuButtonRef : langButtonRef).current?.focus();
+      setMenuOpen(false);
+      setLangOpen(false);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setIsOpen(false);
-    setActiveDropdown(null);
-  }, [pathname]);
-
-  // Get the path without the locale prefix for language switching
-  const pathWithoutLocale = pathname.replace(/^\/(de|fr|it)/, "") || "/";
+    // Schliesst die Menüs bei Klick oder Tab-Wechsel nach ausserhalb.
+    const onLeave = (event: Event) => {
+      if (!navRef.current?.contains(event.target as Node)) {
+        setMenuOpen(false);
+        setLangOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onLeave);
+    document.addEventListener("focusin", onLeave);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onLeave);
+      document.removeEventListener("focusin", onLeave);
+    };
+  }, [menuOpen, langOpen]);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50">
-      {/* Full-width black gradient bar that fades out well below the navbar */}
+    <header ref={navRef} className="fixed inset-x-0 top-0 z-50">
       <div
+        aria-hidden="true"
         className={clsx(
-          "absolute left-0 right-0 top-0 transition-all duration-500",
-          isScrolled
-            ? "h-full bg-black/95 backdrop-blur-md shadow-lg shadow-black/30 border-b border-brand-600/30"
-            : "h-[220%] bg-gradient-to-b from-black via-black to-transparent"
+          "pointer-events-none absolute inset-x-0 top-0",
+          menuOpen
+            ? "h-full border-b border-white/10 bg-black"
+            : isScrolled
+              ? "h-full border-b border-white/10 bg-black/95 shadow-lg shadow-black/40"
+              : "h-[150%] bg-gradient-to-b from-black/85 via-black/50 to-transparent",
         )}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-24 items-center justify-between">
-          {/* Logo - large */}
-          <Link href={`/${lang}`} className="flex items-center group shrink-0">
+      <nav
+        aria-label={ui.mainNavigation}
+        className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+      >
+        <div className="flex h-20 items-center justify-between gap-4 lg:h-24">
+          <Link href={`/${lang}`} onClick={closeAll} className="shrink-0">
             <Image
-              src="/logos/SlingSwitzerlandLogo.jpg"
-              alt="Sling Aircraft Switzerland"
-              width={280}
-              height={90}
-              className="h-16 sm:h-20 w-auto object-contain"
-              priority
+              src="/logos/sling-aircraft-switzerland.svg"
+              alt={SITE_NAME}
+              width={850}
+              height={442}
+              unoptimized
+              loading="eager"
+              className="h-14 w-auto lg:h-[4.5rem]"
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) =>
-              link.external ? (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 text-white/70 hover:text-white hover:bg-white/5"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 text-white/70 hover:text-white hover:bg-white/5"
-                >
-                  {link.label}
-                </Link>
-              ),
-            )}
+          <div className="hidden items-center gap-1 lg:flex">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-neutral-200 transition-colors hover:bg-white/10 hover:text-white xl:px-4"
+              >
+                {link.label}
+              </Link>
+            ))}
 
-            {/* Language Switcher */}
-            <div
-              className="relative ml-2"
-              onMouseEnter={() => setShowLangMenu(true)}
-              onMouseLeave={() => setShowLangMenu(false)}
-            >
-              <button className="flex items-center gap-1.5 px-3 py-2 text-sm text-white/60 hover:text-white rounded-lg hover:bg-white/5 transition-all">
-                <Globe className="h-3.5 w-3.5" />
-                {localeLabels[lang]}
-                <ChevronDown className="h-3 w-3" />
+            <div className="relative mx-2">
+              <button
+                ref={langButtonRef}
+                type="button"
+                aria-expanded={langOpen}
+                aria-controls="sprachmenue"
+                aria-label={`${ui.language}: ${localeNames[lang]}`}
+                onClick={() => setLangOpen((open) => !open)}
+                className="flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-2.5 text-sm text-neutral-200 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <Globe aria-hidden="true" className="h-4 w-4" />
+                {lang.toUpperCase()}
+                <ChevronDown
+                  aria-hidden="true"
+                  className={clsx(
+                    "h-3.5 w-3.5 transition-transform",
+                    langOpen && "rotate-180",
+                  )}
+                />
               </button>
-              <AnimatePresence>
-                {showLangMenu && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute top-full right-0 mt-1 w-32 bg-neutral-900 rounded-xl shadow-xl shadow-black/40 border border-neutral-700 overflow-hidden"
-                  >
-                    <div className="p-1">
-                      {(["de", "fr", "it"] as Locale[]).map((l) => (
-                        <Link
-                          key={l}
-                          href={`/${l}${pathWithoutLocale}`}
-                          className={clsx(
-                            "block px-4 py-2 text-sm rounded-lg transition-colors",
-                            l === lang
-                              ? "text-brand-400 bg-brand-600/10"
-                              : "text-neutral-300 hover:text-white hover:bg-white/5"
-                          )}
-                        >
-                          {l === "de"
-                            ? "Deutsch"
-                            : l === "fr"
-                              ? "Français"
-                              : "Italiano"}
-                        </Link>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <ul
+                id="sprachmenue"
+                hidden={!langOpen}
+                className="absolute right-0 top-full mt-2 w-36 rounded-xl border border-neutral-700 bg-neutral-900 p-1 shadow-xl shadow-black/50"
+              >
+                {locales.map((l) => (
+                  <li key={l}>
+                    <Link
+                      href={`/${l}${pathWithoutLocale}`}
+                      hrefLang={l}
+                      lang={l}
+                      aria-current={l === lang ? "true" : undefined}
+                      onClick={closeAll}
+                      className={clsx(
+                        "block rounded-lg px-4 py-2.5 text-sm transition-colors",
+                        l === lang
+                          ? "bg-brand-600 font-semibold text-white"
+                          : "text-neutral-200 hover:bg-white/10 hover:text-white",
+                      )}
+                    >
+                      {localeNames[l]}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
 
+            <Button
+              href={LINKS.configurator}
+              newTabLabel={ui.newTab}
+              size="sm"
+              className="whitespace-nowrap"
+            >
+              {nav.cta}
+            </Button>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors"
-            aria-label={isOpen ? "Close menu" : "Open menu"}
+            ref={menuButtonRef}
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="mobilmenue"
+            aria-label={menuOpen ? ui.closeMenu : ui.openMenu}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="-mr-2 cursor-pointer rounded-lg p-3 text-white transition-colors hover:bg-white/10 lg:hidden"
           >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {menuOpen ? (
+              <X aria-hidden="true" className="h-6 w-6" />
+            ) : (
+              <Menu aria-hidden="true" className="h-6 w-6" />
+            )}
           </button>
         </div>
-      </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="lg:hidden bg-black/95 backdrop-blur-md border-t border-brand-600/20"
+        <div
+          id="mobilmenue"
+          hidden={!menuOpen}
+          className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/10 pb-6 pt-3 lg:hidden"
+        >
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={closeAll}
+              className="block rounded-lg px-3 py-3.5 text-lg font-medium text-neutral-100 hover:bg-white/10"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Button
+            href={LINKS.configurator}
+            newTabLabel={ui.newTab}
+            size="lg"
+            className="mt-3 w-full"
           >
-            <div className="px-4 py-6 space-y-1">
-              {navLinks.map((link) =>
-                link.external ? (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block px-4 py-3 text-base font-medium rounded-lg transition-colors text-neutral-300 hover:text-white hover:bg-white/5"
-                  >
-                    {link.label}
-                  </a>
-                ) : (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="block px-4 py-3 text-base font-medium rounded-lg transition-colors text-neutral-300 hover:text-white hover:bg-white/5"
-                  >
-                    {link.label}
-                  </Link>
-                ),
-              )}
-
-              {/* Mobile Language Switcher */}
-              <div className="flex gap-2 px-4 pt-4 border-t border-neutral-800 mt-4">
-                {(["de", "fr", "it"] as Locale[]).map((l) => (
-                  <Link
-                    key={l}
-                    href={`/${l}${pathWithoutLocale}`}
-                    className={clsx(
-                      "px-4 py-2 text-sm rounded-lg font-medium transition-colors",
-                      l === lang
-                        ? "bg-brand-600 text-white"
-                        : "text-neutral-400 hover:text-white bg-neutral-800"
-                    )}
-                  >
-                    {localeLabels[l]}
-                  </Link>
-                ))}
-              </div>
-
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+            {nav.cta}
+          </Button>
+          <ul
+            aria-label={ui.language}
+            className="mt-5 flex gap-2 border-t border-white/10 pt-5"
+          >
+            {locales.map((l) => (
+              <li key={l} className="flex-1">
+                <Link
+                  href={`/${l}${pathWithoutLocale}`}
+                  hrefLang={l}
+                  lang={l}
+                  aria-current={l === lang ? "true" : undefined}
+                  onClick={closeAll}
+                  className={clsx(
+                    "block rounded-lg px-2 py-3 text-center text-sm font-medium",
+                    l === lang
+                      ? "bg-white text-black"
+                      : "bg-neutral-800 text-neutral-200 hover:bg-neutral-700",
+                  )}
+                >
+                  {localeNames[l]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    </header>
   );
 }

@@ -181,7 +181,7 @@
       "Certificazione AMO ufficiale"
     ],
     "midwestRole": "Specialista in avionica per Sling Aircraft",
-    "midwestDescription": "Midwest Panel possiede la più vasta esperienza al mondo in configurazioni avioniche per aerei Sling. Offre suite avioniche complete inclusi cablaggi prefabbricati, pannello e tutti i componenti – su misura per il tuo modello Sling e pronti all'installazione.",
+    "midwestDescription": "Midwest Panel Builders possiede la più vasta esperienza al mondo in configurazioni avioniche per aerei Sling. Offre suite avioniche complete inclusi cablaggi prefabbricati, pannello e tutti i componenti – su misura per il tuo modello Sling e pronti all'installazione.",
     "midwestFeatures": [
       "Suite avioniche Garmin complete per Sling",
       "Cablaggi prefabbricati (Plug & Play)",
@@ -226,5 +226,51 @@
     "model": "Modello",
     "messagePlaceholder": "Hai desideri particolari o domande?",
     "thankYou": "Grazie! La tua configurazione è stata inviata. Ti contatteremo a breve."
+  },
+  "meta": {
+    "title": "Sling Aircraft Switzerland | Rivenditore ufficiale in Svizzera",
+    "description": "Rivenditore ufficiale Sling Aircraft per la Svizzera: Sling 2, Sling TSi e Sling High Wing in kit. Consulenza, configurazione, supporto all'auto-costruzione e servizio a Thun e Zweisimmen."
+  },
+  "ui": {
+    "skipToContent": "Vai al contenuto",
+    "mainNavigation": "Navigazione principale",
+    "openMenu": "Apri il menu",
+    "closeMenu": "Chiudi il menu",
+    "language": "Scegli la lingua",
+    "newTab": "si apre in una nuova scheda",
+    "pauseVideo": "Metti in pausa il video di sfondo",
+    "playVideo": "Riproduci il video di sfondo",
+    "scrollDown": "Vai agli aerei",
+    "backHome": "Alla pagina iniziale",
+    "notFoundTitle": "Questa pagina non esiste",
+    "notFoundText": "Il link non è più valido o contiene un errore. Nella pagina iniziale trovi tutti gli aerei, il configuratore e i nostri contatti.",
+    "updated": "Stato"
+  },
+  "cards": {
+    "usefulLoad": "Carico utile",
+    "range": "Autonomia max.",
+    "climb": "Rateo di salita",
+    "cruise": "Crociera",
+    "fuel": "Consumo",
+    "seats": "Posti",
+    "aboutModel": "Scopri di più su",
+    "taglines": {
+      "sling-tsi": "Aereo da viaggio a 4 posti | Rotax 916iS | Traino alianti",
+      "sling-high-wing": "Ala alta a 4 posti | Rotax 916iS | Carrello triciclo o biciclo | Traino alianti",
+      "sling-2": "Biposto scuola e turismo | Carrello triciclo o biciclo | Traino alianti"
+    }
+  },
+  "form": {
+    "required": "I campi contrassegnati con * sono obbligatori.",
+    "sending": "Invio in corso …",
+    "consentBefore": "Ho letto l'",
+    "consentLink": "informativa sulla privacy",
+    "consentAfter": " e acconsento al trattamento dei miei dati.",
+    "errorTitle": "Il tuo messaggio non è stato inviato",
+    "errorInvalid": "Controlla i tuoi dati, soprattutto l'indirizzo e-mail, e invia di nuovo il modulo.",
+    "errorRateLimited": "Dalla tua connessione sono appena arrivati diversi messaggi. Attendi dieci minuti o scrivici direttamente via e-mail.",
+    "errorSend": "Al momento l'invio non funziona. I tuoi dati sono ancora qui. Puoi mandarci il messaggio direttamente via e-mail.",
+    "emailInstead": "Invia via e-mail",
+    "noscript": "Il modulo richiede JavaScript. Altrimenti scrivici direttamente a"
   }
 }

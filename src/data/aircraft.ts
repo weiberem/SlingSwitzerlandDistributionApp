@@ -9,16 +9,26 @@ export interface AircraftVideo {
   endSeconds: number;
 }
 
+export type QuickSpecKey =
+  | "usefulLoad"
+  | "range"
+  | "climb"
+  | "cruise"
+  | "fuel"
+  | "seats";
+
+/** Kennzahl auf der Modellkarte. Die Beschriftung steht übersetzt in den Dictionaries (cards). */
 export interface QuickSpec {
-  value: string;
+  key: QuickSpecKey;
+  value: number;
   unit: string;
-  label: string;
 }
 
+export type AircraftId = "sling-tsi" | "sling-high-wing" | "sling-2";
+
 export interface Aircraft {
-  id: string;
+  id: AircraftId;
   name: string;
-  tagline: string;
   description: string;
   longDescription: string;
   seats: number;
@@ -35,7 +45,6 @@ export const aircraft: Aircraft[] = [
   {
     id: "sling-tsi",
     name: "Sling TSi",
-    tagline: "4-Seat Touring Aircraft | Rotax 916iS | Glider Tow",
     description:
       "Viersitziger Tiefdecker mit turbogeladenem Rotax 916iS (160 PS). Das Flaggschiff für anspruchsvolle Piloten.",
     longDescription:
@@ -52,17 +61,17 @@ export const aircraft: Aircraft[] = [
       { label: "Zulassung CH", value: "Eigenbau (51%-Regel)" },
     ],
     quickSpecs: [
-      { value: "430", unit: "KG", label: "Useful Load" },
-      { value: "1,000", unit: "NM", label: "Max Range" },
-      { value: "940", unit: "FPM", label: "Climb Rate" },
-      { value: "155", unit: "KTAS", label: "Cruise Speed" },
-      { value: "28", unit: "LT/HR", label: "Fuel Burn" },
-      { value: "4", unit: "SEATS", label: "Max Persons" },
+      { key: "usefulLoad", value: 430, unit: "kg" },
+      { key: "range", value: 1000, unit: "NM" },
+      { key: "climb", value: 940, unit: "ft/min" },
+      { key: "cruise", value: 155, unit: "KTAS" },
+      { key: "fuel", value: 28, unit: "l/h" },
+      { key: "seats", value: 4, unit: "" },
     ],
     heroColor: "from-brand-900 to-brand-800",
     video: { videoId: "LbO28tBc1hU", startSeconds: 20, endSeconds: 40 },
     externalUrl: "https://slingaircraft.com/aircraft/sling-tsi/",
-    image: "/images/aircraft/sling-tsi/sling-tsi_01.jpg",
+    image: "/images/aircraft/sling-tsi/sling-tsi-01.jpg",
     features: [
       "Rotax 916iS Turbomotor (160 PS)",
       "Garmin AXIS 11.6\" Dual Display",
@@ -78,7 +87,6 @@ export const aircraft: Aircraft[] = [
   {
     id: "sling-high-wing",
     name: "Sling High Wing",
-    tagline: "4-Seat High-Wing | Rotax 916iS | Tricycle or Taildragger | Glider Tow",
     description:
       "Viersitziger Hochdecker mit Rotax 916iS (160 PS) und Carbon-Composite-Rumpf. Hervorragende Sicht und STOL-Fähigkeiten.",
     longDescription:
@@ -95,17 +103,17 @@ export const aircraft: Aircraft[] = [
       { label: "Zulassung CH", value: "Eigenbau (51%-Regel)" },
     ],
     quickSpecs: [
-      { value: "490", unit: "KG", label: "Useful Load" },
-      { value: "900", unit: "NM", label: "Max Range" },
-      { value: "679", unit: "FPM", label: "Climb Rate" },
-      { value: "145", unit: "KTAS", label: "Cruise Speed" },
-      { value: "28", unit: "LT/HR", label: "Fuel Burn" },
-      { value: "4", unit: "SEATS", label: "Max Persons" },
+      { key: "usefulLoad", value: 490, unit: "kg" },
+      { key: "range", value: 900, unit: "NM" },
+      { key: "climb", value: 679, unit: "ft/min" },
+      { key: "cruise", value: 145, unit: "KTAS" },
+      { key: "fuel", value: 28, unit: "l/h" },
+      { key: "seats", value: 4, unit: "" },
     ],
     heroColor: "from-neutral-800 to-brand-950",
     video: { videoId: "LbO28tBc1hU", startSeconds: 40, endSeconds: 55 },
     externalUrl: "https://slingaircraft.com/aircraft/sling-hw/",
-    image: "/images/aircraft/sling-hw/sling-hw-001.jpeg.webp",
+    image: "/images/aircraft/sling-hw/sling-hw-01.webp",
     features: [
       "Rotax 916iS Turbomotor (160 PS)",
       "Carbon-Composite-Rumpfmittelteil",
@@ -121,7 +129,6 @@ export const aircraft: Aircraft[] = [
   {
     id: "sling-2",
     name: "Sling 2",
-    tagline: "2-Seat Trainer & Touring | Tricycle or Taildragger | Glider Tow",
     description:
       "Zweisitziger Tiefdecker mit Rotax 912iS. Ideal als Trainingsflugzeug, für Reisen zu zweit und den Einstieg in die Fliegerei.",
     longDescription:
@@ -138,17 +145,17 @@ export const aircraft: Aircraft[] = [
       { label: "Zulassung CH", value: "Eigenbau (51%-Regel)" },
     ],
     quickSpecs: [
-      { value: "280", unit: "KG", label: "Useful Load" },
-      { value: "830", unit: "NM", label: "Max Range" },
-      { value: "875", unit: "FPM", label: "Climb Rate" },
-      { value: "117", unit: "KTAS", label: "Cruise Speed" },
-      { value: "15", unit: "LT/HR", label: "Fuel Burn" },
-      { value: "2", unit: "SEATS", label: "Max Persons" },
+      { key: "usefulLoad", value: 280, unit: "kg" },
+      { key: "range", value: 830, unit: "NM" },
+      { key: "climb", value: 875, unit: "ft/min" },
+      { key: "cruise", value: 117, unit: "KTAS" },
+      { key: "fuel", value: 15, unit: "l/h" },
+      { key: "seats", value: 2, unit: "" },
     ],
     heroColor: "from-neutral-900 to-neutral-800",
     video: { videoId: "LbO28tBc1hU", startSeconds: 7, endSeconds: 20 },
     externalUrl: "https://slingaircraft.com/aircraft/sling-2/",
-    image: "/images/aircraft/sling-2/Bildschirmfoto 2026-05-21 um 11.10.26.png",
+    image: "/images/aircraft/sling-2/sling-2-01.jpg",
     features: [
       "Ganzmetall-Bauweise (Aluminium)",
       "Rotax 912iS Einspritzmotor (100 PS)",

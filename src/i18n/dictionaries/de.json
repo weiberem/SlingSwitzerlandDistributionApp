@@ -132,7 +132,7 @@
     "configureNow": "Konfigurieren",
     "details": "Details",
     "moreDetails": "Mehr Details",
-    "manuals": "Manuals",
+    "manuals": "Handbücher",
     "buildGuide": "Bauanleitung",
     "buildLabel": "Eigenbau in der Schweiz",
     "buildTitle": "Bau dein eigenes Flugzeug",
@@ -181,7 +181,7 @@
       "Offizielle AMO-Zertifizierung"
     ],
     "midwestRole": "Avionik-Spezialist für Sling Aircraft",
-    "midwestDescription": "Midwest Panel verfügt über die umfangreichste Erfahrung mit Avionik-Setups für Sling Flugzeuge weltweit. Sie bieten komplette Avionik-Suiten inklusive vorgefertigtem Kabelbaum, Panel und allen Komponenten – abgestimmt auf dein Sling-Modell und sofort einbaubereit.",
+    "midwestDescription": "Midwest Panel Builders verfügt über die umfangreichste Erfahrung mit Avionik-Setups für Sling Flugzeuge weltweit. Sie bieten komplette Avionik-Suiten inklusive vorgefertigtem Kabelbaum, Panel und allen Komponenten – abgestimmt auf dein Sling-Modell und sofort einbaubereit.",
     "midwestFeatures": [
       "Komplette Garmin Avionik-Suiten für Sling",
       "Vorgefertigte Kabelbäume (Plug & Play)",
@@ -226,5 +226,51 @@
     "model": "Modell",
     "messagePlaceholder": "Hast du besondere Wünsche oder Fragen?",
     "thankYou": "Vielen Dank! Deine Konfiguration wurde gesendet. Wir melden uns in Kürze bei dir."
+  },
+  "meta": {
+    "title": "Sling Aircraft Switzerland | Offizieller Schweizer Händler",
+    "description": "Offizieller Sling Aircraft Händler für die Schweiz: Sling 2, Sling TSi und Sling High Wing als Kit. Beratung, Konfiguration, Begleitung beim Eigenbau und Service in Thun und Zweisimmen."
+  },
+  "ui": {
+    "skipToContent": "Zum Inhalt springen",
+    "mainNavigation": "Hauptnavigation",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schliessen",
+    "language": "Sprache wählen",
+    "newTab": "öffnet in neuem Tab",
+    "pauseVideo": "Hintergrundvideo anhalten",
+    "playVideo": "Hintergrundvideo abspielen",
+    "scrollDown": "Zu den Flugzeugen",
+    "backHome": "Zur Startseite",
+    "notFoundTitle": "Diese Seite gibt es nicht",
+    "notFoundText": "Der Link ist veraltet oder enthält einen Tippfehler. Auf der Startseite findest du alle Flugzeuge, den Konfigurator und unsere Kontaktdaten.",
+    "updated": "Stand"
+  },
+  "cards": {
+    "usefulLoad": "Zuladung",
+    "range": "Max. Reichweite",
+    "climb": "Steigrate",
+    "cruise": "Reisetempo",
+    "fuel": "Verbrauch",
+    "seats": "Sitzplätze",
+    "aboutModel": "Mehr zum",
+    "taglines": {
+      "sling-tsi": "4-sitziges Reiseflugzeug | Rotax 916iS | Segelflugschlepp",
+      "sling-high-wing": "4-sitziger Hochdecker | Rotax 916iS | Bug- oder Spornrad | Segelflugschlepp",
+      "sling-2": "2-sitziger Trainer und Tourer | Bug- oder Spornrad | Segelflugschlepp"
+    }
+  },
+  "form": {
+    "required": "Felder mit * sind Pflichtfelder.",
+    "sending": "Wird gesendet …",
+    "consentBefore": "Ich habe die ",
+    "consentLink": "Datenschutzerklärung",
+    "consentAfter": " gelesen und bin mit der Verarbeitung meiner Daten einverstanden.",
+    "errorTitle": "Deine Nachricht wurde nicht gesendet",
+    "errorInvalid": "Bitte prüfe deine Angaben, vor allem die E-Mail-Adresse, und sende das Formular erneut.",
+    "errorRateLimited": "Von deinem Anschluss kamen gerade mehrere Nachrichten. Bitte warte zehn Minuten oder schreib uns direkt per E-Mail.",
+    "errorSend": "Der Versand klappt im Moment nicht. Deine Eingaben sind noch da. Du kannst uns die Nachricht direkt per E-Mail schicken.",
+    "emailInstead": "Per E-Mail senden",
+    "noscript": "Das Formular braucht JavaScript. Schreib uns sonst direkt an"
   }
 }

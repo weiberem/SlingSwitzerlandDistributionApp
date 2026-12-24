@@ -1,6 +1,12 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin } from "lucide-react";
+import ExternalLink from "@/components/ui/ExternalLink";
+import { CONTACT_EMAIL, LINKS, LOCATIONS, SITE_NAME } from "@/config/site";
+import { aircraft } from "@/data/aircraft";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -20,8 +26,20 @@ function InstagramIcon({ className }: { className?: string }) {
     </svg>
   );
 }
-import type { Locale } from "@/i18n/config";
-import type { Dictionary } from "@/i18n/dictionaries";
+
+const linkClass =
+  "inline-block py-1.5 text-sm transition-colors hover:text-white hover:underline underline-offset-4";
+
+function Column({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white">
+        {title}
+      </h2>
+      <ul>{children}</ul>
+    </div>
+  );
+}
 
 export default function Footer({
   lang,
@@ -30,170 +48,104 @@ export default function Footer({
   lang: Locale;
   dict: Dictionary;
 }) {
-  const footerLinks = {
-    flugzeuge: [
-      { href: `/${lang}#flugzeuge`, label: "Sling 2" },
-      { href: `/${lang}#flugzeuge`, label: "Sling TSi" },
-      { href: `/${lang}#flugzeuge`, label: "Sling High Wing" },
-      {
-        href: "https://slingaircraftconfig.app",
-        label: dict.nav.configurator,
-        external: true,
-      },
-    ],
-    unternehmen: [
-      { href: `/${lang}#ueber-uns`, label: dict.footer.about },
-      { href: `/${lang}#service`, label: dict.footer.serviceAndMaintenance },
-      { href: `/${lang}#kontakt`, label: dict.nav.contact },
-    ],
-    rechtliches: [
-      { href: `/${lang}/impressum`, label: dict.footer.imprint },
-      { href: `/${lang}/datenschutz`, label: dict.footer.privacy },
-      { href: `/${lang}/agb`, label: dict.footer.terms },
-    ],
-  };
+  const internal = (href: string, label: string) => (
+    <li key={label}>
+      <Link href={`/${lang}${href}`} className={linkClass}>
+        {label}
+      </Link>
+    </li>
+  );
 
   return (
-    <footer className="bg-black text-neutral-400 border-t border-neutral-800">
-      {/* Red accent bar */}
+    <footer className="bg-black text-neutral-300">
       <div className="h-1 bg-gradient-to-r from-brand-700 via-brand-500 to-brand-700" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Main Footer */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 py-16 border-b border-neutral-800">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link href={`/${lang}`} className="inline-block mb-6">
+        <div className="grid grid-cols-1 gap-10 border-b border-neutral-800 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12">
+          <div>
+            <Link href={`/${lang}`} className="mb-6 inline-block">
               <Image
-                src="/logos/SlingSwitzerlandLogo.jpg"
-                alt="Sling Aircraft Switzerland"
-                width={180}
-                height={60}
-                className="h-14 w-auto object-contain"
+                src="/logos/sling-aircraft-switzerland.svg"
+                alt={SITE_NAME}
+                width={850}
+                height={442}
+                unoptimized
+                className="h-20 w-auto"
               />
             </Link>
-            <p className="text-sm leading-relaxed mb-6">
+            <p className="mb-6 max-w-sm text-sm leading-relaxed">
               {dict.footer.description}
             </p>
-            <div className="space-y-3">
-              <div className="flex items-start gap-3 text-sm">
-                <MapPin className="h-4 w-4 text-brand-500 shrink-0 mt-0.5" />
-                <div>
-                  <div className="text-xs text-neutral-500">
-                    {dict.home.airfield} LSZW
-                  </div>
-                  <div>Flugplatzstrasse, 3603 Thun</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 text-sm">
-                <MapPin className="h-4 w-4 text-brand-500 shrink-0 mt-0.5" />
-                <div>
-                  <div className="text-xs text-neutral-500">
-                    {dict.home.airfield} Zweisimmen
-                  </div>
-                  <div>Hangar 7, 3770 Zweisimmen</div>
-                </div>
-              </div>
-              <a
-                href="mailto:info@slingaircraftswitzerland.ch"
-                className="flex items-center gap-3 text-sm hover:text-brand-400 transition-colors"
+            <ul className="space-y-3 text-sm">
+              {LOCATIONS.map((location) => (
+                <li key={location.city} className="flex items-start gap-3">
+                  <MapPin
+                    aria-hidden="true"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                  />
+                  <span>
+                    <span className="block text-neutral-400">
+                      {dict.home.airfield} {location.airfield}
+                    </span>
+                    {location.street}, {location.zip} {location.city}
+                  </span>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="flex items-center gap-3 py-1 transition-colors hover:text-white"
+                >
+                  <Mail
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-accent"
+                  />
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
+              <li>
+                <ExternalLink
+                  href={LINKS.instagram}
+                  newTabLabel={dict.ui.newTab}
+                  className="flex items-center gap-3 py-1 transition-colors hover:text-white"
+                >
+                  <InstagramIcon className="h-4 w-4 shrink-0 text-accent" />
+                  @sling_aircraft_switzerland
+                </ExternalLink>
+              </li>
+            </ul>
+          </div>
+
+          <Column title={dict.footer.aircraft}>
+            {aircraft.map((plane) => internal(`#${plane.id}`, plane.name))}
+            <li>
+              <ExternalLink
+                href={LINKS.configurator}
+                newTabLabel={dict.ui.newTab}
+                className={linkClass}
               >
-                <Mail className="h-4 w-4 text-brand-500" />
-                info@slingaircraftswitzerland.ch
-              </a>
-              <a
-                href="https://instagram.com/sling_aircraft_switzerland"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-sm hover:text-brand-400 transition-colors"
-              >
-                <InstagramIcon className="h-4 w-4 text-brand-500" />
-                @sling_aircraft_switzerland
-              </a>
-            </div>
-          </div>
+                {dict.nav.configurator}
+              </ExternalLink>
+            </li>
+          </Column>
 
-          {/* Flugzeuge */}
-          <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-              {dict.footer.aircraft}
-            </h3>
-            <ul className="space-y-3">
-              {footerLinks.flugzeuge.map((link) => (
-                <li key={link.label}>
-                  {"external" in link && link.external ? (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm hover:text-brand-400 transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link
-                      href={link.href}
-                      className="text-sm hover:text-brand-400 transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Column title={dict.footer.company}>
+            {internal("#ueber-uns", dict.footer.about)}
+            {internal("#service", dict.footer.serviceAndMaintenance)}
+            {internal("#kontakt", dict.nav.contact)}
+          </Column>
 
-          {/* Unternehmen */}
-          <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-              {dict.footer.company}
-            </h3>
-            <ul className="space-y-3">
-              {footerLinks.unternehmen.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm hover:text-brand-400 transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Rechtliches */}
-          <div>
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
-              {dict.footer.legal}
-            </h3>
-            <ul className="space-y-3">
-              {footerLinks.rechtliches.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm hover:text-brand-400 transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Column title={dict.footer.legal}>
+            {internal("/impressum", dict.footer.imprint)}
+            {internal("/datenschutz", dict.footer.privacy)}
+          </Column>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-neutral-500">
-            &copy; {new Date().getFullYear()} Sling Aircraft Switzerland.{" "}
-            {dict.footer.rights}
+        <div className="flex flex-col items-center justify-between gap-3 py-8 text-center text-sm text-neutral-400 sm:flex-row sm:text-left">
+          <p>
+            &copy; {new Date().getFullYear()} {SITE_NAME}. {dict.footer.rights}
           </p>
-          <p className="text-xs text-neutral-500">
-            {dict.footer.dealerOf}{" "}
-            <span className="text-brand-500 font-medium">
-              The Airplane Factory (TAF)
-            </span>
-          </p>
+          <p>{dict.footer.dealerOf} The Airplane Factory (TAF)</p>
         </div>
       </div>
     </footer>
