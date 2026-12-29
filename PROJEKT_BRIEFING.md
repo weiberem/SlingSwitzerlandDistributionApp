@@ -24,7 +24,7 @@ Ich bin der offizielle Sling Aircraft Dealer für die Schweiz (Rémy Weibel, Sta
 - **Farbschema:** Schwarz / Rot / Weiss (wie offizielle Sling Aircraft Website)
 - **Stil:** Dunkel, elegant, professionell, Premium-Look
 - **Transparente rote Balken/Akzente** als Design-Elemente
-- **Logo:** `/public/logos/SlingSwitzerlandLogo.jpg` (weisse Schrift auf schwarz, Schweizer Kreuz) – AUSSCHLIESSLICH dieses Logo verwenden
+- **Logo:** `/public/logos/sling-aircraft-switzerland.svg` (weisse Schrift auf schwarz, Schweizer Kreuz) – AUSSCHLIESSLICH dieses Logo verwenden
 - **Logo-Darstellung:** Gross genug, mit schwarzem Verlauf-Hintergrund der sanft ausläuft (keine harte Kante zum restlichen Hintergrund)
 
 ### Hintergrund-Video
@@ -59,7 +59,7 @@ Ich bin der offizielle Sling Aircraft Dealer für die Schweiz (Rémy Weibel, Sta
 
 ### Kontaktdaten
 - **Dealer:** Rémy Weibel
-- **E-Mail:** info@slingaircraftswitzerland.ch (oder rw.a3r0@gmail.com)
+- **E-Mail:** info@slingaircraft.ch (oder rw.a3r0@gmail.com)
 - **Standorte:** Thun Airport, Zweisimmen
 - **Land:** Schweiz
 
@@ -73,13 +73,12 @@ Ich bin der offizielle Sling Aircraft Dealer für die Schweiz (Rémy Weibel, Sta
 ### Asset-Ordner
 ```
 public/
-  logos/              ← SlingSwitzerlandLogo.jpg
+  logos/              ← sling-aircraft-switzerland.svg
   images/aircraft/    ← Flugzeugfotos
   images/gallery/     ← Galerie
   images/team/        ← Team-Fotos
   videos/             ← Optional: lokales Video
   documents/          ← Dokumente, PDFs
-  documents/preislisten/ ← Preislisten (intern)
 ```
 
 ---

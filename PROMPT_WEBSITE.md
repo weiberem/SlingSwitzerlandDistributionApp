@@ -4,7 +4,7 @@
 
 Ich bin Rémy Weibel, offizieller Sling Aircraft Dealer für die Schweiz.
 Standorte: Thun Airport + Zweisimmen.
-Kontakt: info@slingaircraftswitzerland.ch
+Kontakt: info@slingaircraft.ch
 
 ## Aufgabe
 Erstelle eine professionelle One-Pager Dealer-Website für Sling Aircraft Switzerland.
@@ -14,7 +14,7 @@ Die Website wird auf Vercel gehostet unter den Domains slingaircraftswitzerland.
 - Farbschema: SCHWARZ / ROT / WEISS – dunkel und elegant wie die offizielle slingaircraft.com Website
 - Transparente rote Balken und Akzente als Design-Elemente
 - Premium-Look, modern, edel
-- Logo: public/logos/SlingSwitzerlandLogo.jpg (weisse Schrift "Sling Aircraft Switzerland" auf schwarz mit Schweizer Kreuz)
+- Logo: public/logos/sling-aircraft-switzerland.svg (weisse Schrift "Sling Aircraft Switzerland" auf schwarz mit Schweizer Kreuz)
   - AUSSCHLIESSLICH dieses Logo verwenden, nirgends ein anderes
   - Logo gross genug darstellen
   - Logo braucht einen schwarzen Verlauf-Hintergrund der sanft ausläuft, damit es keine harte Kante zum restlichen Hintergrund gibt (das Logo hat einen schwarzen Hintergrund im JPG)
@@ -66,11 +66,10 @@ Die Website wird auf Vercel gehostet unter den Domains slingaircraftswitzerland.
 ## Asset-Ordner erstellen
 ```
 public/
-  logos/                  ← SlingSwitzerlandLogo.jpg (bereits vorhanden)
+  logos/                  ← sling-aircraft-switzerland.svg (bereits vorhanden)
   images/aircraft/        ← Flugzeugfotos
   images/gallery/         ← Galerie-Bilder
   images/team/            ← Team-Fotos
   videos/                 ← Optional lokales Video
   documents/              ← Allgemeine Dokumente
-  documents/preislisten/  ← Preislisten-PDFs (intern)
 ```

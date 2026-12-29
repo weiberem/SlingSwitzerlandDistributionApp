@@ -77,7 +77,7 @@
     "description": "Revendeur officiel Sling Aircraft pour la Suisse. Vente, service et maintenance d'avions Sling.",
     "aircraft": "Avions",
     "company": "Entreprise",
-    "legal": "Mentions légales",
+    "legal": "Informations légales",
     "about": "À propos",
     "serviceAndMaintenance": "Service & maintenance",
     "imprint": "Mentions légales",
@@ -181,7 +181,7 @@
       "Certification AMO officielle"
     ],
     "midwestRole": "Spécialiste avionique pour Sling Aircraft",
-    "midwestDescription": "Midwest Panel possède l'expérience la plus étendue au monde en matière d'avionique pour avions Sling. Ils proposent des suites complètes incluant câblage préfabriqué, panneau et tous les composants – adaptés à ton modèle Sling et prêts à l'installation.",
+    "midwestDescription": "Midwest Panel Builders possède l'expérience la plus étendue au monde en matière d'avionique pour avions Sling. Ils proposent des suites complètes incluant câblage préfabriqué, panneau et tous les composants – adaptés à ton modèle Sling et prêts à l'installation.",
     "midwestFeatures": [
       "Suites avioniques Garmin complètes pour Sling",
       "Faisceaux préfabriqués (Plug & Play)",
@@ -226,5 +226,51 @@
     "model": "Modèle",
     "messagePlaceholder": "As-tu des souhaits particuliers ou des questions ?",
     "thankYou": "Merci ! Ta configuration a été envoyée. Nous te contacterons sous peu."
+  },
+  "meta": {
+    "title": "Sling Aircraft Switzerland | Revendeur officiel en Suisse",
+    "description": "Revendeur officiel Sling Aircraft pour la Suisse : Sling 2, Sling TSi et Sling High Wing en kit. Conseil, configuration, accompagnement de la construction amateur et service à Thoune et Zweisimmen."
+  },
+  "ui": {
+    "skipToContent": "Aller au contenu",
+    "mainNavigation": "Navigation principale",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "language": "Choisir la langue",
+    "newTab": "s'ouvre dans un nouvel onglet",
+    "pauseVideo": "Mettre la vidéo de fond en pause",
+    "playVideo": "Lire la vidéo de fond",
+    "scrollDown": "Vers les avions",
+    "backHome": "Vers la page d'accueil",
+    "notFoundTitle": "Cette page n'existe pas",
+    "notFoundText": "Le lien est périmé ou contient une erreur. Sur la page d'accueil, tu trouveras tous les avions, le configurateur et nos coordonnées.",
+    "updated": "État"
+  },
+  "cards": {
+    "usefulLoad": "Charge utile",
+    "range": "Autonomie max.",
+    "climb": "Taux de montée",
+    "cruise": "Croisière",
+    "fuel": "Consommation",
+    "seats": "Places",
+    "aboutModel": "En savoir plus sur le",
+    "taglines": {
+      "sling-tsi": "Avion de voyage 4 places | Rotax 916iS | Remorquage de planeurs",
+      "sling-high-wing": "Aile haute 4 places | Rotax 916iS | Train tricycle ou classique | Remorquage de planeurs",
+      "sling-2": "Biplace école et voyage | Train tricycle ou classique | Remorquage de planeurs"
+    }
+  },
+  "form": {
+    "required": "Les champs marqués d'un * sont obligatoires.",
+    "sending": "Envoi en cours …",
+    "consentBefore": "J'ai lu la ",
+    "consentLink": "déclaration de protection des données",
+    "consentAfter": " et j'accepte le traitement de mes données.",
+    "errorTitle": "Ton message n'a pas été envoyé",
+    "errorInvalid": "Vérifie tes données, en particulier l'adresse e-mail, puis renvoie le formulaire.",
+    "errorRateLimited": "Plusieurs messages viennent d'être envoyés depuis ta connexion. Attends dix minutes ou écris-nous directement par e-mail.",
+    "errorSend": "L'envoi ne fonctionne pas pour le moment. Tes données sont toujours là. Tu peux nous envoyer le message directement par e-mail.",
+    "emailInstead": "Envoyer par e-mail",
+    "noscript": "Le formulaire nécessite JavaScript. Sinon, écris-nous directement à"
   }
 }

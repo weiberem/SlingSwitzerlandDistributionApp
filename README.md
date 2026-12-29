@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sling Aircraft Switzerland – Website
 
-## Getting Started
-
-First, run the development server:
+Händler-Website für die Schweiz (Deutsch, Französisch, Italienisch). Next.js mit App Router, TypeScript und Tailwind CSS, gehostet auf Vercel. Der Konfigurator ist ein eigenes Projekt und wird nur verlinkt.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Wo ändere ich was?
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Inhalt | Datei |
+| --- | --- |
+| Domain, E-Mail, Standorte, externe Links | `src/config/site.ts` |
+| Texte in drei Sprachen | `src/i18n/dictionaries/{de,fr,it}.json` |
+| Flugzeuge und Kennzahlen | `src/data/aircraft.ts` |
+| Impressum und Datenschutz | `src/content/legal.ts` |
+| Abschnitte der Startseite | `src/components/home/` |
+| Security-Header und CSP | `next.config.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Kontaktformular
 
-## Learn More
+`/api/contact` verschickt Anfragen per SMTP. Die Zugangsdaten gehören als Umgebungsvariablen nach Vercel, siehe `.env.example`. Fehlen sie oder schlägt der Versand fehl, zeigt das Formular einen Fehler mit vorbereitetem E-Mail-Link.
 
-To learn more about Next.js, take a look at the following resources:
+## Achtung: `public/` ist öffentlich
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Jede Datei in `public/` kann von allen heruntergeladen werden. Interne Unterlagen wie Preislisten gehören nie dorthin. Sie liegen in `internal/` und werden nicht ausgeliefert.

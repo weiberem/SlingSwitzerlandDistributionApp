@@ -1,55 +1,23 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-interface SectionHeadingProps {
-  label?: string;
-  title: string;
-  description?: string;
-  align?: "left" | "center";
-  light?: boolean;
-}
-
 export default function SectionHeading({
   label,
   title,
   description,
-  align = "center",
-  light = false,
-}: SectionHeadingProps) {
+}: {
+  label: string;
+  title: string;
+  description: string;
+}) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.6 }}
-      className={align === "center" ? "text-center" : "text-left"}
-    >
-      {label && (
-        <span
-          className={`inline-block text-xs font-semibold uppercase tracking-[0.2em] mb-4 ${
-            light ? "text-brand-400" : "text-brand-500"
-          }`}
-        >
-          {label}
-        </span>
-      )}
-      <h2
-        className={`text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight ${
-          light ? "text-white" : "text-white"
-        }`}
-      >
+    <div className="reveal text-center">
+      <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-accent">
+        {label}
+      </p>
+      <h2 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
         {title}
       </h2>
-      {description && (
-        <p
-          className={`mt-4 text-lg max-w-2xl leading-relaxed ${
-            align === "center" ? "mx-auto" : ""
-          } ${light ? "text-neutral-300" : "text-neutral-400"}`}
-        >
-          {description}
-        </p>
-      )}
-    </motion.div>
+      <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-neutral-300">
+        {description}
+      </p>
+    </div>
   );
 }
